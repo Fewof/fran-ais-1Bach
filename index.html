@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Français · S1 Miroir, Miroir</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:      #003366;
+    --navy-mid:  #004a8f;
+    --navy-light:#EBF1F8;
+    --grey:      #D9D9D9;
+    --grey-mid:  #b0b8c4;
+    --gold:      #d4a017;
+    --green:     #1a7a4a;
+    --red:       #c0392b;
+    --correct:   #d4edda;
+    --wrong:     #f8d7da;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(0,51,102,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    font-family: var(--font-body);
+    background: #f0f4f9;
+    color: #1a2a3a;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+  .header-inner {
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+  }
+  .header-flag { font-size: 1.8rem; }
+  .header-text h1 {
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .header-text p {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    font-weight: 300;
+    margin-top: 2px;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    padding: 4px 14px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    background: var(--navy-mid);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 10px 20px;
+    color: rgba(255,255,255,0.65);
+    font-family: var(--font-head);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    user-select: none;
+    letter-spacing: 0.03em;
+  }
+  .nav-tab:hover { color: white; background: rgba(255,255,255,0.07); }
+  .nav-tab.active { color: white; border-bottom-color: var(--gold); background: rgba(255,255,255,0.1); }
+
+  /* ── MAIN ── */
+  main { max-width: 100%; padding: 28px 24px 80px; }
+
+  /* ── SECTIONS ── */
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: white;
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; right: 60px; bottom: -60px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(212,160,23,0.12);
+  }
+  .hero-tag {
+    font-family: var(--font-head);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 8px;
+  }
+  .hero h2 {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .hero-sub { font-size: 0.9rem; opacity: 0.8; font-weight: 300; max-width: 520px; line-height: 1.6; }
+  .hero-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .chip {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 20px;
+    padding: 4px 13px;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+  .progress-wrap {
+    background: rgba(255,255,255,0.12);
+    border-radius: 20px;
+    height: 5px;
+    margin-top: 16px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-label { font-size: 0.7rem; opacity: 0.55; margin-top: 5px; }
+
+  /* ── OVERVIEW CARDS ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .ov-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--navy);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ov-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,51,102,0.15); }
+  .ov-card .icon { font-size: 1.6rem; margin-bottom: 10px; }
+  .ov-card h3 { font-family: var(--font-head); font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .ov-card p { font-size: 0.78rem; color: #666; line-height: 1.5; }
+  .ov-card .tag { font-size: 0.7rem; color: var(--navy); font-weight: 600; margin-top: 10px; background: var(--navy-light); display: inline-block; padding: 3px 10px; border-radius: 12px; }
+
+  /* ── SECTION INTRO ── */
+  .section-intro {
+    background: white;
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .section-intro h2 { font-family: var(--font-head); font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .section-intro p { font-size: 0.9rem; color: #555; line-height: 1.7; }
+
+  /* ── THEORY CARD ── */
+  .theory-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .theory-head {
+    background: var(--navy);
+    color: white;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .theory-head .icon { font-size: 1.3rem; }
+  .theory-head h3 { font-family: var(--font-head); font-size: 1rem; font-weight: 700; }
+  .theory-body { padding: 24px; }
+
+  /* ── INFO BOXES ── */
+  .info-box {
+    background: var(--navy-light);
+    border-left: 4px solid var(--navy);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .info-box strong { color: var(--navy); }
+
+  .tip-box {
+    background: #fff8e1;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 13px 17px;
+    margin: 16px 0;
+    font-size: 0.87rem;
+    line-height: 1.6;
+  }
+  .tip-label { font-weight: 700; color: #8a6000; margin-bottom: 4px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .warn-box {
+    background: #fff3f3;
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 13px 17px;
+    margin: 16px 0;
+    font-size: 0.87rem;
+    line-height: 1.6;
+  }
+  .warn-label { font-weight: 700; color: #8a0000; margin-bottom: 4px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ── FORMULA ── */
+  .formula {
+    background: var(--navy);
+    color: white;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .formula-label { font-family: var(--font-head); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.55; margin-bottom: 8px; display: block; }
+  .formula-parts { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .f-part { background: rgba(255,255,255,0.12); border-radius: 6px; padding: 5px 12px; font-size: 0.88rem; font-family: 'Courier New', monospace; }
+  .f-plus { opacity: 0.5; font-size: 1.1rem; }
+  .f-gold { background: rgba(212,160,23,0.3); border: 1px solid rgba(212,160,23,0.5); }
+
+  /* ── TABLES ── */
+  .gram-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.86rem;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,51,102,0.07);
+  }
+  .gram-table th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-family: var(--font-head);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .gram-table td { padding: 9px 14px; border-bottom: 1px solid #e8edf4; line-height: 1.5; }
+  .gram-table tr:nth-child(even) td { background: var(--navy-light); }
+  .gram-table tr:last-child td { border-bottom: none; }
+  .fr { font-weight: 600; color: var(--navy); }
+
+  /* ── MAISON GRID ── */
+  .maison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .maison-verb {
+    background: var(--navy-light);
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 0.83rem;
+  }
+  .maison-verb .inf { font-weight: 700; color: var(--navy); }
+  .maison-verb .pp { color: #555; font-size: 0.76rem; margin-top: 2px; }
+  .maison-verb .es { color: #888; font-size: 0.7rem; }
+
+  /* ── EXAMPLES ── */
+  .examples { list-style: none; margin: 12px 0; }
+  .examples li {
+    padding: 8px 13px;
+    border-radius: 7px;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .examples li:nth-child(odd) { background: var(--navy-light); }
+  .examples li:nth-child(even) { background: #f5f5f5; }
+  .examples .fr { font-weight: 600; color: var(--navy); display: block; }
+  .examples .es { color: #666; font-size: 0.8rem; display: block; }
+
+  /* ── VOCAB FLASHCARDS ── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 9px;
+    margin: 14px 0;
+  }
+  .vocab-card {
+    background: white;
+    border: 2px solid var(--grey);
+    border-radius: 10px;
+    padding: 12px 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .vocab-card:hover { border-color: var(--navy); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,51,102,0.12); }
+  .vocab-card.flipped { background: var(--navy); color: white; border-color: var(--navy); }
+  .vocab-front { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+  .vocab-card.flipped .vocab-front { display: none; }
+  .vocab-back { display: none; font-size: 0.87rem; }
+  .vocab-card.flipped .vocab-back { display: block; }
+  .vocab-hint { font-size: 0.65rem; color: #bbb; margin-top: 4px; }
+  .vocab-card.flipped .vocab-hint { color: rgba(255,255,255,0.4); }
+
+  /* ── TWO COLUMNS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 14px 0; }
+  @media (max-width: 580px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── EXERCISES ── */
+  .exercise-block {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .ex-head {
+    background: var(--grey);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ex-num {
+    background: var(--navy);
+    color: white;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head);
+    font-size: 0.82rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .ex-head-text h4 { font-family: var(--font-head); font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+  .ex-head-text p { font-size: 0.75rem; color: #666; margin-top: 1px; }
+  .ex-body { padding: 20px 22px; }
+
+  /* Multiple choice */
+  .mc-question { margin-bottom: 20px; }
+  .mc-question p { font-size: 0.9rem; margin-bottom: 9px; line-height: 1.5; font-weight: 500; }
+  .mc-options { display: flex; flex-direction: column; gap: 6px; }
+  .mc-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 13px;
+    border: 2px solid var(--grey);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 0.86rem;
+  }
+  .mc-option:hover { border-color: var(--navy); background: var(--navy-light); }
+  .mc-option.correct { border-color: var(--green); background: var(--correct); pointer-events: none; }
+  .mc-option.wrong   { border-color: var(--red);   background: var(--wrong);   pointer-events: none; }
+  .mc-option.locked  { pointer-events: none; }
+
+  /* Fill blanks */
+  .fill-sentence { font-size: 0.91rem; line-height: 2.2; margin-bottom: 12px; }
+  .fill-blank {
+    display: inline-block;
+    border: none;
+    border-bottom: 2px solid var(--navy);
+    min-width: 90px;
+    padding: 2px 7px;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--navy-light);
+    border-radius: 4px;
+    margin: 0 3px;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+  }
+  .fill-blank:focus { border-color: var(--gold); background: #fff8e1; }
+  .fill-blank.correct { background: var(--correct); border-color: var(--green); }
+  .fill-blank.wrong   { background: var(--wrong);   border-color: var(--red); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 20px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-head);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--navy); color: white; }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,51,102,0.28); }
+  .btn-reset { background: var(--grey); color: #444; }
+  .btn-reset:hover { background: var(--grey-mid); }
+  .btn-group { display: flex; gap: 9px; margin-top: 18px; flex-wrap: wrap; align-items: center; }
+
+  /* Feedback */
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  .feedback.show { display: block; }
+  .feedback.success { background: var(--correct); border-left: 4px solid var(--green); color: #1a5c2a; }
+  .feedback.error   { background: var(--wrong);   border-left: 4px solid var(--red);   color: #8a1515; }
+
+  .score-badge {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    background: var(--navy);
+    color: white;
+    border-radius: 20px;
+    padding: 4px 13px;
+    font-family: var(--font-head);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .score-badge.show { display: inline-flex; }
+
+  /* ── SCROLL PROGRESS ── */
+  #scroll-prog {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--gold);
+    z-index: 999;
+    transition: width 0.1s;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="scroll-prog"></div>
+
+<header>
+  <div class="header-inner">
+    <span class="header-flag">🇫🇷</span>
+    <div class="header-text">
+      <h1>Français · 1º Bachillerato</h1>
+      <p>2ª Lengua Extranjera · Comunidad de Madrid</p>
+    </div>
+    <div class="header-badge">S1 · Miroir, Miroir</div>
+  </div>
+  <nav class="nav-tabs">
+    <div class="nav-tab active"    onclick="show('overview')">🏠 Inicio</div>
+    <div class="nav-tab"           onclick="show('pc')">📸 Passé Composé</div>
+    <div class="nav-tab"           onclick="show('accord')">⚠️ Accord du PP</div>
+    <div class="nav-tab"           onclick="show('imp')">🌅 Imparfait</div>
+    <div class="nav-tab"           onclick="show('rel')">🔗 Pronombres Relativos</div>
+    <div class="nav-tab"           onclick="show('ejercicios')">🎯 Ejercicios</div>
+  </nav>
+</header>
+
+<main>
+
+<!-- ════════════════════════════════════════ INICIO -->
+<section id="overview" class="section active">
+  <div class="hero">
+    <div class="hero-tag">Seminario 1 · Gramática</div>
+    <h2>Miroir, Miroir :<br>Qui suis-je en ligne ?</h2>
+    <p class="hero-sub">Domina los tiempos del pasado y los pronombres relativos para construir tu biografía académica y reflexionar sobre tu identidad digital.</p>
+    <div class="hero-chips">
+      <span class="chip">📸 Passé Composé</span>
+      <span class="chip">⚠️ Accord du Participe</span>
+      <span class="chip">🌅 Imparfait</span>
+      <span class="chip">🔗 QUI / QUE / OÙ / DONT</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="prog-bar"></div>
+    </div>
+    <p class="progress-label" id="prog-text">Progreso: 0 de 4 bloques visitados</p>
+  </div>
+
+  <p style="font-size:0.92rem;color:#444;margin-bottom:18px;line-height:1.7;">
+    Este seminario trabaja <strong>la construcción del yo en la era global</strong>. Para producir tu portfolio con una biografía de 25 líneas necesitas dominar los cuatro bloques gramaticales de esta página. Empieza por el primero y avanza en orden.
+  </p>
+
+  <div class="overview-grid">
+    <div class="ov-card" onclick="show('pc')">
+      <div class="icon">📸</div>
+      <h3>Passé Composé + Maison d'Être</h3>
+      <p>La «foto» de una acción terminada. Los 14 verbos con ÊTRE y los participios irregulares.</p>
+      <span class="tag">Sesiones 4 & 5</span>
+    </div>
+    <div class="ov-card" onclick="show('accord')">
+      <div class="icon">⚠️</div>
+      <h3>L'Accord du Participe Passé</h3>
+      <p>Las dos reglas de oro: concordancia con ÊTRE (sujeto) y con AVOIR (COD antepuesto).</p>
+      <span class="tag">Sesión 6</span>
+    </div>
+    <div class="ov-card" onclick="show('imp')">
+      <div class="icon">🌅</div>
+      <h3>L'Imparfait</h3>
+      <p>El «decorado» del pasado: estados, hábitos, descripciones. Radical de «nous» + terminaciones.</p>
+      <span class="tag">Sesiones 7 & 8</span>
+    </div>
+    <div class="ov-card" onclick="show('rel')">
+      <div class="icon">🔗</div>
+      <h3>Pronombres Relativos<br>QUI / QUE / OÙ / DONT</h3>
+      <p>Une dos frases en una sola oración fluida. Evita repeticiones y enriquece tu texto.</p>
+      <span class="tag">Sesiones 11 & 12</span>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-label">💡 Cómo usar esta página</div>
+    Úsala como <strong>referencia durante toda la unidad</strong>. Cuando el profesor proponga una actividad, busca aquí la regla, consulta los ejemplos y luego aplica. Los ejercicios interactivos te dan corrección inmediata para que puedas comprobar tu nivel antes de cada tarea evaluable.
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ PASSÉ COMPOSÉ -->
+<section id="pc" class="section">
+  <div class="section-intro">
+    <h2>📸 Le Passé Composé</h2>
+    <p>El Passé Composé es la «foto» de una acción <strong>terminada, puntual o con resultado visible</strong> en el pasado. Se usa para narrar eventos concretos: <em>J'ai choisi mon personnage, je suis entré dans la zone…</em></p>
+  </div>
+
+  <div class="theory-card">
+    <div class="theory-head"><span class="icon">⚙️</span><h3>La fórmula</h3></div>
+    <div class="theory-body">
+      <div class="formula">
+        <span class="formula-label">Estructura del Passé Composé</span>
+        <div class="formula-parts">
+          <div class="f-part">Sujet</div>
+          <span class="f-plus">+</span>
+          <div class="f-part f-gold">AVOIR / ÊTRE (présent)</div>
+          <span class="f-plus">+</span>
+          <div class="f-part">Participe Passé</div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="info-box">
+          <strong>Con AVOIR (la mayoría):</strong><br>
+          J'<strong>ai mangé</strong> une pizza.<br>
+          Tu <strong>as regardé</strong> le film.<br>
+          Il <strong>a fini</strong> ses devoirs.<br>
+          Nous <strong>avons pris</strong> le bus.
+        </div>
+        <div class="info-box" style="border-color:#1a7a4a;background:#f0fff4;">
+          <strong>Con ÊTRE (14 verbos + reflexivos):</strong><br>
+          Je <strong>suis allé(e)</strong> en France.<br>
+          Elle <strong>est partie</strong> à 8h.<br>
+          Ils <strong>sont arrivés</strong> tard.<br>
+          Je <strong>me suis levé(e)</strong> tôt.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-card">
+    <div class="theory-head"><span class="icon">🏠</span><h3>La Maison d'Être — Los 14 verbos</h3></div>
+    <div class="theory-body">
+      <div class="info-box">
+        Estos 14 verbos usan <strong>ÊTRE</strong> como auxiliar. El participio <strong>concuerda en género y número con el sujeto</strong>: <em>Elle est partie / Ils sont partis / Elles sont parties.</em>
+      </div>
+      <div class="maison-grid">
+        <div class="maison-verb"><div class="inf">Aller</div><div class="pp">→ allé</div><div class="es">ir</div></div>
+        <div class="maison-verb"><div class="inf">Venir</div><div class="pp">→ venu</div><div class="es">venir</div></div>
+        <div class="maison-verb"><div class="inf">Arriver</div><div class="pp">→ arrivé</div><div class="es">llegar</div></div>
+        <div class="maison-verb"><div class="inf">Partir</div><div class="pp">→ parti</div><div class="es">marcharse</div></div>
+        <div class="maison-verb"><div class="inf">Entrer</div><div class="pp">→ entré</div><div class="es">entrar</div></div>
+        <div class="maison-verb"><div class="inf">Sortir</div><div class="pp">→ sorti</div><div class="es">salir</div></div>
+        <div class="maison-verb"><div class="inf">Naître</div><div class="pp">→ né</div><div class="es">nacer</div></div>
+        <div class="maison-verb"><div class="inf">Mourir</div><div class="pp">→ mort</div><div class="es">morir</div></div>
+        <div class="maison-verb"><div class="inf">Monter</div><div class="pp">→ monté</div><div class="es">subir</div></div>
+        <div class="maison-verb"><div class="inf">Descendre</div><div class="pp">→ descendu</div><div class="es">bajar</div></div>
+        <div class="maison-verb"><div class="inf">Rester</div><div class="pp">→ resté</div><div class="es">quedarse</div></div>
+        <div class="maison-verb"><div class="inf">Tomber</div><div class="pp">→ tombé</div><div class="es">caer</div></div>
+        <div class="maison-verb"><div class="inf">Rentrer</div><div class="pp">→ rentré</div><div class="es">volver a casa</div></div>
+        <div class="maison-verb"><div class="inf">Retourner</div><div class="pp">→ retourné</div><div class="es">volver</div></div>
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💡 Truco para recordarlos</div>
+        Imagina una <strong>casa</strong>: puedes <em>naître</em> o <em>mourir</em> en ella, <em>entrer / sortir</em> por la puerta, <em>monter / descendre</em> las escaleras, <em>arriver / partir</em>, <em>aller / venir</em>, <em>rester</em> dentro o <em>tomber</em> desde el balcón.
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-card">
+    <div class="theory-head"><span class="icon">📋</span><h3>Participios irregulares — Los más importantes</h3></div>
+    <div class="theory-body">
+      <div class="info-box">Estos participios <strong>no siguen las reglas regulares</strong> (-er→é, -ir→i, -re→u). Hay que memorizarlos.</div>
+      <table class="gram-table">
+        <thead><tr><th>Infinitif</th><th>Participe Passé</th><th>Exemple</th></tr></thead>
+        <tbody>
+          <tr><td class="fr">faire</td><td class="fr">fait</td><td><em>J'ai fait mes devoirs.</em></td></tr>
+          <tr><td class="fr">prendre</td><td class="fr">pris</td><td><em>Elle a pris le bus.</em></td></tr>
+          <tr><td class="fr">dire</td><td class="fr">dit</td><td><em>Il a dit la vérité.</em></td></tr>
+          <tr><td class="fr">écrire</td><td class="fr">écrit</td><td><em>Tu as écrit un email.</em></td></tr>
+          <tr><td class="fr">être</td><td class="fr">été</td><td><em>J'ai été malade.</em></td></tr>
+          <tr><td class="fr">avoir</td><td class="fr">eu</td><td><em>Il a eu un problème.</em></td></tr>
+          <tr><td class="fr">pouvoir</td><td class="fr">pu</td><td><em>Elle a pu venir.</em></td></tr>
+          <tr><td class="fr">vouloir</td><td class="fr">voulu</td><td><em>Nous avons voulu partir.</em></td></tr>
+          <tr><td class="fr">voir</td><td class="fr">vu</td><td><em>Tu as vu ce film ?</em></td></tr>
+          <tr><td class="fr">lire</td><td class="fr">lu</td><td><em>Il a lu le livre.</em></td></tr>
+          <tr><td class="fr">mettre</td><td class="fr">mis</td><td><em>J'ai mis la table.</em></td></tr>
+          <tr><td class="fr">savoir</td><td class="fr">su</td><td><em>J'ai su la réponse.</em></td></tr>
+        </tbody>
+      </table>
+      <ul class="examples">
+        <li><span class="fr">D'abord j'ai fait mes devoirs. Puis je suis sorti avec mes amis.</span><span class="es">Primero hice los deberes. Luego salí con mis amigos.</span></li>
+        <li><span class="fr">Elle est née à Lyon et a étudié au lycée Saint-Exupéry.</span><span class="es">Nació en Lyon y estudió en el instituto Saint-Exupéry.</span></li>
+      </ul>
+      <div class="tip-box" style="margin-top:14px;">
+        <div class="tip-label">🃏 Tarjetas de vocabulario — Haz clic para ver la traducción</div>
+        <div class="vocab-grid" id="vocab-pc"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ ACCORD -->
+<section id="accord" class="section">
+  <div class="section-intro">
+    <h2>⚠️ L'Accord du Participe Passé</h2>
+    <p>La concordancia del participio pasado es uno de los puntos más delicados del francés. Hay <strong>dos reglas</strong> según el auxiliar que uses.</p>
+  </div>
+
+  <div class="theory-card">
+    <div class="theory-head"><span class="icon">✅</span><h3>Regla 1 — Con ÊTRE: acuerdo con el sujeto</h3></div>
+    <div class="theory-body">
+      <div class="info-box">Con los verbos de la Maison d'Être y los verbos reflexivos, el participio concuerda en género y número con el <strong>sujeto</strong>.</div>
+      <table class="gram-table">
+        <thead><tr><th>Sujeto</th><th>Participio</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td>Masc. sing.</td><td class="fr">parti</td><td>Il est parti tôt.</td></tr>
+          <tr><td>Fem. sing.</td><td class="fr">partie</td><td>Elle est partie tôt.</td></tr>
+          <tr><td>Masc. plur.</td><td class="fr">partis</td><td>Ils sont partis hier.</td></tr>
+          <tr><td>Fem. plur.</td><td class="fr">parties</td><td>Elles sont parties hier.</td></tr>
+        </tbody>
+      </table>
+      <div class="warn-box">
+        <div class="warn-label">⚠️ Error frecuente</div>
+        «Mes amies sont arrivé» es incorrecto. Como el sujeto (<em>amies</em>) es femenino plural, el participio debe ser <strong>arrivées</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-card">
+    <div class="theory-head"><span class="icon">🎯</span><h3>Regla 2 — Con AVOIR: solo cuando el COD va delante</h3></div>
+    <div class="theory-body">
+      <div class="info-box">Con AVOIR el participio <strong>normalmente no concuerda</strong>. Pero si el Complemento Directo (COD) va <strong>antes del verbo</strong>, sí hay acuerdo.</div>
+      <div class="formula">
+        <span class="formula-label">Condición para el acuerdo con AVOIR</span>
+        <div class="formula-parts">
+          <div class="f-part">COD antes del verbo</div>
+          <span class="f-plus">→</span>
+          <div class="f-part f-gold">PP concuerda con el COD</div>
+        </div>
+      </div>
+      <table class="gram-table">
+        <thead><tr><th>Situación</th><th>Ejemplo</th><th>¿Acuerdo?</th></tr></thead>
+        <tbody>
+          <tr><td>COD después del verbo</td><td>J'ai mangé des pizzas.</td><td>❌ <em>mangé</em></td></tr>
+          <tr><td>COD pronombre delante</td><td>Les pizzas ? Je les ai <strong>mangées</strong>.</td><td>✅ fem. plur.</td></tr>
+          <tr><td>COD relativo «que»</td><td>La lettre que j'ai <strong>écrite</strong> est belle.</td><td>✅ fem. sing.</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        <div class="tip-label">💡 Truco práctico</div>
+        Pregúntate: ¿hay un pronombre (le, la, les…) o un «que» relativo <em>justo antes</em> de AVOIR? Si sí → concuerda el participio. Si no → déjalo invariable.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ IMPARFAIT -->
+<section id="imp" class="section">
+  <div class="section-intro">
+    <h2>🌅 L'Imparfait</h2>
+    <p>El Imparfait es el «decorado» del pasado: describe <strong>estados, hábitos, descripciones y acciones en progreso</strong>. No dice cuándo terminó algo, sino cómo era o qué se hacía habitualmente.</p>
+  </div>
+
+  <div class="theory-card">
+    <div class="theory-head"><span class="icon">⚙️</span><h3>Formación — La fórmula infalible</h3></div>
+    <div class="theory-body">
+      <div class="formula">
+        <span class="formula-label">Cómo formar el Imparfait</span>
+        <div class="formula-parts">
+          <div class="f-part">Radical de «NOUS» (présent)</div>
+          <span class="f-plus">+</span>
+          <div class="f-part f-gold">-ais / -ais / -ait / -ions / -iez / -aient</div>
+        </div>
+      </div>
+      <div class="info-box" style="margin-top:14px;">
+        <strong>Ejemplo:</strong> PARLER → nous parlons → radical: <strong>parl-</strong><br>
+        <em>je parlais · tu parlais · il parlait · nous parlions · vous parliez · ils parlaient</em>
+      </div>
+      <table class="gram-table">
+        <thead><tr><th>Pronombre</th><th>Terminación</th><th>Parler</th><th>Finir</th><th>Prendre</th></tr></thead>
+        <tbody>
+          <tr><td>je / j'</td><td class="fr">-ais</td><td>parlais</td><td>finissais</td><td>prenais</td></tr>
+          <tr><td>tu</td><td class="fr">-ais</td><td>parlais</td><td>finissais</td><td>prenais</td></tr>
+          <tr><td>il / elle</td><td class="fr">-ait</td><td>parlait</td><td>finissait</td><td>prenait</td></tr>
+          <tr><td>nous</td><td class="fr">-ions</td><td>parlions</td><td>finissions</td><td>prenions</td></tr>
+          <tr><td>vous</td><td class="fr">-iez</td><td>parliez</td><td>finissiez</td><td>preniez</td></tr>
+          <tr><td>ils / elles</td><td class="fr">-aient</td><td>parlaient</td><td>finissaient</td><td>prenaient</td></tr>
+        </tbody>
+      </table>
+      <div class="warn-box">
+        <div class="warn-label">⚠️ Excepción: ÊTRE</div>
+        ÊTRE es el único verbo irregular en imparfait. Su radical es <strong>ét-</strong>: j'étais, tu étais, il était, nous étions, vous étiez, ils étaient.
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-card">
+    <div class="theory-head"><span class="icon">🎬</span><h3>Passé Composé vs Imparfait — El duelo de tiempos</h3></div>
+    <div class="theory-body">
+      <div class="info-box">En un relato del pasado, PC e Imparfait se <strong>complementan</strong>: cada uno tiene su función específica.</div>
+      <table class="gram-table">
+        <thead><tr><th>Passé Composé</th><th>Imparfait</th></tr></thead>
+        <tbody>
+          <tr><td>📸 Acción puntual terminada</td><td>🎨 Estado, descripción, fondo</td></tr>
+          <tr><td>Secuencia de eventos</td><td>Hábito o acción repetida</td></tr>
+          <tr><td>Acción que <em>interrumpe</em></td><td>Acción <em>en progreso</em> interrumpida</td></tr>
+          <tr><td><em>soudain, d'abord, puis, ensuite</em></td><td><em>tous les jours, souvent, toujours, quand</em></td></tr>
+        </tbody>
+      </table>
+      <ul class="examples" style="margin-top:12px;">
+        <li><span class="fr">Il <strong>pleuvait</strong> quand je <strong>suis sorti</strong>.</span><span class="es">Llovía (fondo) cuando salí (acción puntual).</span></li>
+        <li><span class="fr">Quand j'<strong>avais</strong> 10 ans, j'<strong>allais</strong> souvent au parc.</span><span class="es">Cuando tenía 10 años, iba a menudo al parque. (hábito → todo IMP)</span></li>
+        <li><span class="fr">J'<strong>écoutais</strong> de la musique quand mon téléphone <strong>a sonné</strong>.</span><span class="es">Escuchaba música cuando sonó el teléfono.</span></li>
+        <li><span class="fr">La cour <strong>était</strong> grande, je <strong>jouais</strong> toujours avec mes copains.</span><span class="es">El patio era grande, siempre jugaba con mis amigos.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ RELATIVOS -->
+<section id="rel" class="section">
+  <div class="section-intro">
+    <h2>🔗 Pronombres Relativos</h2>
+    <p>Los pronombres relativos unen dos frases en una sola oración compleja. Evitan repeticiones y dan fluidez y riqueza al texto. Son esenciales para el nivel B1+.</p>
+  </div>
+
+  <div class="theory-card">
+    <div class="theory-head"><span class="icon">📊</span><h3>Los 4 pronombres — Cuadro de uso</h3></div>
+    <div class="theory-body">
+      <table class="gram-table">
+        <thead><tr><th>Pronombre</th><th>Función</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td class="fr" style="font-size:1.05rem">QUI</td><td>Sujeto de la oración relativa</td><td><em>C'est un outil <strong>qui</strong> capte le WIFI.</em></td></tr>
+          <tr><td class="fr" style="font-size:1.05rem">QUE</td><td>Objeto directo (COD)</td><td><em>Le film <strong>que</strong> j'ai vu était incroyable.</em></td></tr>
+          <tr><td class="fr" style="font-size:1.05rem">OÙ</td><td>Lugar o tiempo</td><td><em>C'est la ville <strong>où</strong> je veux aller.</em></td></tr>
+          <tr><td class="fr" style="font-size:1.05rem">DONT</td><td>Complemento con «de»</td><td><em>Le livre <strong>dont</strong> je parle est excellent.</em></td></tr>
+        </tbody>
+      </table>
+      <div class="two-col" style="margin-top:14px;">
+        <div class="tip-box">
+          <div class="tip-label">💡 QUI vs QUE</div>
+          ¿El pronombre hace de <strong>sujeto</strong> o de <strong>objeto</strong>?<br>
+          — Sujeto → <strong>QUI</strong>: «un outil <em>qui</em> capte»<br>
+          — Objeto → <strong>QUE</strong>: «le film <em>que</em> j'ai vu»
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 Truco para DONT</div>
+          Si en la frase hay un <strong>«de»</strong> antes del sustantivo, ese grupo se convierte en DONT.<br>
+          «Je parle <em>de ce livre</em>» → «le livre <strong>dont</strong> je parle»
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-card">
+    <div class="theory-head"><span class="icon">🔨</span><h3>Cómo construir la oración relativa — Paso a paso</h3></div>
+    <div class="theory-body">
+      <table class="gram-table">
+        <thead><tr><th>Frase 1</th><th>Frase 2</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>J'utilise un outil.</td><td>L'outil capte le WIFI. <small>(sujeto)</small></td><td class="fr">J'utilise un outil <strong>qui</strong> capte le WIFI.</td></tr>
+          <tr><td>J'ai un ami.</td><td>Je vois cet ami tous les jours. <small>(COD)</small></td><td class="fr">J'ai un ami <strong>que</strong> je vois tous les jours.</td></tr>
+          <tr><td>Je connais une ville.</td><td>Je veux aller dans cette ville. <small>(lugar)</small></td><td class="fr">Je connais une ville <strong>où</strong> je veux aller.</td></tr>
+          <tr><td>Je lis un roman.</td><td>Je parle souvent de ce roman. <small>(de → dont)</small></td><td class="fr">Je lis un roman <strong>dont</strong> je parle souvent.</td></tr>
+        </tbody>
+      </table>
+      <ul class="examples" style="margin-top:12px;">
+        <li><span class="fr">C'est un objet <strong>qui</strong> capte le WIFI et <strong>que</strong> j'utilise pour jouer.</span><span class="es">Es un objeto que capta el WIFI y que uso para jugar.</span></li>
+        <li><span class="fr">C'est la ville <strong>où</strong> je veux aller et <strong>dont</strong> je suis fan.</span><span class="es">Es la ciudad donde quiero ir y de la que soy fan.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ EJERCICIOS -->
+<section id="ejercicios" class="section">
+  <div class="hero" style="background:linear-gradient(135deg,#1a5c2a 0%,#2a8a4a 100%);margin-bottom:24px;">
+    <div class="hero-tag">Práctica interactiva</div>
+    <h2>🎯 Exercices</h2>
+    <p class="hero-sub">Completa los ejercicios para consolidar la gramática. Recibirás corrección inmediata con la explicación de cada respuesta.</p>
+    <div class="hero-chips">
+      <span class="chip">📸 Passé Composé</span>
+      <span class="chip">⚠️ Accord</span>
+      <span class="chip">🌅 IMP vs PC</span>
+      <span class="chip">🔗 Relativos</span>
+    </div>
+  </div>
+
+  <!-- EJERCICIO 1 -->
+  <div class="exercise-block">
+    <div class="ex-head">
+      <div class="ex-num">1</div>
+      <div class="ex-head-text">
+        <h4>AVOIR ou ÊTRE ? — Elige el auxiliar correcto</h4>
+        <p>Passé Composé · Maison d'Être · 8 preguntas</p>
+      </div>
+    </div>
+    <div class="ex-body" id="ex1"></div>
+  </div>
+
+  <!-- EJERCICIO 2 -->
+  <div class="exercise-block">
+    <div class="ex-head">
+      <div class="ex-num">2</div>
+      <div class="ex-head-text">
+        <h4>Accord du Participe Passé — Escribe la forma correcta</h4>
+        <p>Concordancia · 8 frases</p>
+      </div>
+    </div>
+    <div class="ex-body" id="ex2"></div>
+  </div>
+
+  <!-- EJERCICIO 3 -->
+  <div class="exercise-block">
+    <div class="ex-head">
+      <div class="ex-num">3</div>
+      <div class="ex-head-text">
+        <h4>Passé Composé ou Imparfait ? — Conjuga correctamente</h4>
+        <p>Duelo de tiempos · 8 frases</p>
+      </div>
+    </div>
+    <div class="ex-body" id="ex3"></div>
+  </div>
+
+  <!-- EJERCICIO 4 -->
+  <div class="exercise-block">
+    <div class="ex-head">
+      <div class="ex-num">4</div>
+      <div class="ex-head-text">
+        <h4>QUI, QUE, OÙ ou DONT ? — Elige el pronombre</h4>
+        <p>Pronombres relativos · 8 frases</p>
+      </div>
+    </div>
+    <div class="ex-body" id="ex4"></div>
+  </div>
+
+  <!-- EJERCICIO 5 -->
+  <div class="exercise-block">
+    <div class="ex-head">
+      <div class="ex-num">5</div>
+      <div class="ex-head-text">
+        <h4>Conjugue à l'Imparfait — Rellena los huecos</h4>
+        <p>Formación del Imparfait · 8 frases</p>
+      </div>
+    </div>
+    <div class="ex-body" id="ex5"></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ── NAVIGATION ──
+const sectionIds = ['overview','pc','accord','imp','rel','ejercicios'];
+function show(id) {
+  sectionIds.forEach(s => document.getElementById(s).classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab')[sectionIds.indexOf(id)].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  trackProgress(id);
+}
+
+// ── PROGRESS TRACKING ──
+const visited = new Set();
+function trackProgress(id) {
+  const gramIds = ['pc','accord','imp','rel'];
+  if (gramIds.includes(id)) visited.add(id);
+  const pct = Math.round((visited.size / 4) * 100);
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = `Progreso: ${visited.size} de 4 bloques visitados`;
+}
+
+// ── SCROLL PROGRESS ──
+window.addEventListener('scroll', () => {
+  const s = document.documentElement;
+  const p = (s.scrollTop / (s.scrollHeight - s.clientHeight)) * 100;
+  document.getElementById('scroll-prog').style.width = p + '%';
+});
+
+// ── VOCAB FLASHCARDS ──
+const vocabData = [
+  {f:"j'ai mangé",      b:"yo comí / he comido"},
+  {f:"je suis allé(e)", b:"yo fui / he ido"},
+  {f:"il a fait",       b:"él hizo / ha hecho"},
+  {f:"elle est partie", b:"ella se fue"},
+  {f:"nous avons pris", b:"tomamos / hemos tomado"},
+  {f:"ils sont arrivés",b:"llegaron"},
+  {f:"j'ai écrit",      b:"yo escribí"},
+  {f:"tu as vu",        b:"tú viste / has visto"},
+  {f:"elles sont nées", b:"ellas nacieron"},
+  {f:"j'ai pu",         b:"yo pude / he podido"},
+  {f:"il est mort",     b:"él murió"},
+  {f:"on a voulu",      b:"quisimos"},
+];
+function buildVocab() {
+  const c = document.getElementById('vocab-pc');
+  vocabData.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'vocab-card';
+    d.innerHTML = `<div class="vocab-front">${item.f}</div><div class="vocab-back">${item.b}</div><div class="vocab-hint">👆 toca para traducción</div>`;
+    d.onclick = () => d.classList.toggle('flipped');
+    c.appendChild(d);
+  });
+}
+
+// ── EXERCISE DATA ──
+const ex1Data = [
+  {q:"Marc ___ allé au lycée en vélo.",         opts:["a","est","avait","aura"],     ans:1, exp:"ALLER → Maison d'Être → ÊTRE"},
+  {q:"Nous ___ mangé au restaurant hier.",       opts:["sommes","avons","étions","avions"], ans:1, exp:"MANGER → transitivo → AVOIR"},
+  {q:"Léa ___ née à Paris.",                     opts:["a","est","était","avait"],    ans:1, exp:"NAÎTRE → Maison d'Être → ÊTRE"},
+  {q:"Ils ___ pris le bus.",                     opts:["sont","ont","étaient","avaient"], ans:1, exp:"PRENDRE → transitivo → AVOIR"},
+  {q:"Elle ___ tombée dans l'escalier.",         opts:["a","est","avait","aura"],     ans:1, exp:"TOMBER → Maison d'Être → ÊTRE"},
+  {q:"Tu ___ fini tes devoirs ?",                opts:["es","as","étais","avais"],    ans:1, exp:"FINIR → transitivo → AVOIR"},
+  {q:"Nous ___ restés à la maison.",             opts:["avons","sommes","étions","serions"], ans:1, exp:"RESTER → Maison d'Être → ÊTRE"},
+  {q:"J'___ écrit un email important.",          opts:["suis","ai","étais","avais"],  ans:1, exp:"ÉCRIRE → transitivo → AVOIR"},
+];
+
+const ex2Data = [
+  {pre:"La lettre que j'ai", suf:"est sur la table.", ans:"écrite", exp:"COD (la lettre) = fem. sing. delante de AVOIR → écrite"},
+  {pre:"Les filles sont",    suf:"à l'heure.",        ans:"arrivées", exp:"ÊTRE + sujeto fem. plur. → arrivées"},
+  {pre:"Il est",             suf:"très tôt.",         ans:"parti",  exp:"ÊTRE + sujeto masc. sing. → parti"},
+  {pre:"Les films que nous avons", suf:"étaient bons.", ans:"vus", exp:"COD (les films) = masc. plur. delante → vus"},
+  {pre:"Elles sont",         suf:"en France.",        ans:"nées",   exp:"ÊTRE + sujeto fem. plur. → nées"},
+  {pre:"Ma mère a",          suf:"la cuisine.",       ans:"fait",   exp:"COD detrás del verbo → sin acuerdo: fait"},
+  {pre:"La robe qu'elle a",  suf:"est magnifique.",   ans:"mise",   exp:"COD (la robe) = fem. sing. delante → mise"},
+  {pre:"Nous sommes",        suf:"au cinéma.",        ans:"allés",  exp:"ÊTRE + sujeto masc. plur. → allés"},
+];
+
+const ex3Data = [
+  {q:"Quand j'___ (avoir) 10 ans, j'___ (aller) souvent au parc.",         ans:["avais","allais"],        exp:"Hábito + estado de edad → todo Imparfait"},
+  {q:"Il ___ (pleuvoir) quand je ___ (sortir) de la classe.",               ans:["pleuvait","suis sorti"], exp:"Fondo (IMP) + acción puntual (PC)"},
+  {q:"D'abord, je ___ (ouvrir) mon téléphone, puis je ___ (voir) le message.", ans:["ai ouvert","ai vu"], exp:"Secuencia de acciones puntuales → PC"},
+  {q:"La cour ___ (être) grande et les enfants ___ (jouer) toujours ensemble.", ans:["était","jouaient"],  exp:"Descripción + hábito → todo IMP"},
+  {q:"Soudain, le professeur ___ (entrer) et tout le monde ___ (se taire).", ans:["est entré","s'est tu"], exp:"Acciones puntuales → PC"},
+  {q:"Tous les jours, elle ___ (se lever) à 7h et ___ (prendre) le bus.",   ans:["se levait","prenait"],   exp:"Rutina habitual → IMP"},
+  {q:"Je ___ (lire) un roman quand mon ami ___ (appeler).",                 ans:["lisais","a appelé"],     exp:"Acción en progreso (IMP) + interrupción (PC)"},
+  {q:"L'année dernière, nous ___ (visiter) Paris. C'___ (être) magnifique !", ans:["avons visité","était"], exp:"Visita puntual (PC) + valoración (IMP)"},
+];
+
+const ex4Data = [
+  {q:"C'est un outil ___ capte le WIFI.",               ans:"qui",  exp:"El outil es el SUJETO de 'capte' → QUI"},
+  {q:"Le livre ___ je lis est très intéressant.",       ans:"que",  exp:"Je lis [le livre] → COD → QUE"},
+  {q:"C'est la ville ___ je veux aller.",               ans:"où",   exp:"Complemento de lugar → OÙ"},
+  {q:"Le professeur ___ je parle est espagnol.",        ans:"dont", exp:"'parler de' → DONT"},
+  {q:"J'ai un ami ___ habite à Lyon.",                  ans:"qui",  exp:"El ami es SUJETO de 'habite' → QUI"},
+  {q:"La photo ___ il a prise est superbe.",            ans:"que",  exp:"Il a pris [la photo] → COD → QUE"},
+  {q:"C'est l'année ___ tout a changé.",                ans:"où",   exp:"Complemento de tiempo → OÙ"},
+  {q:"Le cours ___ j'ai besoin est le vendredi.",       ans:"dont", exp:"'avoir besoin de' → DONT"},
+];
+
+const ex5Data = [
+  {q:"Quand j'___ (être) petit, je ___ (jouer) au foot.",              ans:["étais","jouais"]},
+  {q:"Elle ___ (parler) doucement et ___ (sourire) tout le temps.",    ans:["parlait","souriait"]},
+  {q:"Nous ___ (étudier) ensemble tous les soirs.",                    ans:["étudiions"]},
+  {q:"Vous ___ (comprendre) toujours les consignes.",                  ans:["compreniez"]},
+  {q:"Ils ___ (avoir) beaucoup d'amis à l'école primaire.",            ans:["avaient"]},
+  {q:"Tu ___ (finir) toujours tes devoirs le soir.",                   ans:["finissais"]},
+  {q:"On ___ (aller) souvent à la piscine en été.",                    ans:["allait"]},
+  {q:"Je ___ (lire) beaucoup quand j'___ (être) au collège.",         ans:["lisais","étais"]},
+];
+
+// ── RENDER HELPERS ──
+function renderBtn(label, onclick, reset, scoreId) {
+  return `<div class="btn-group">
+    <button class="btn btn-primary" onclick="${onclick}">✅ Corregir</button>
+    <button class="btn btn-reset" onclick="${reset}">🔄 Reiniciar</button>
+    <span class="score-badge" id="${scoreId}"></span>
+  </div>`;
+}
+function showScore(id, correct, total) {
+  const b = document.getElementById(id);
+  b.textContent = `${correct} / ${total}`;
+  b.style.background = correct===total ? '#1a7a4a' : correct>=total/2 ? '#8a6000' : '#c0392b';
+  b.classList.add('show');
+}
+function fb(id, ok, text) {
+  const el = document.getElementById(id);
+  el.className = 'feedback show ' + (ok ? 'success' : 'error');
+  el.innerHTML = (ok ? '✅ ' : '❌ ') + text;
+}
+
+// ── EX 1 ──
+function buildEx1() {
+  const opts4 = ['qui','que','où','dont'];
+  let h = '';
+  ex1Data.forEach((q,qi) => {
+    h += `<div class="mc-question" id="e1q${qi}"><p><strong>${qi+1}.</strong> ${q.q.replace('___','<u>___</u>')}</p><div class="mc-options">`;
+    q.opts.forEach((o,oi) => {
+      h += `<label class="mc-option" id="e1q${qi}o${oi}" onclick="answerMC(1,${qi},${oi},${q.ans},'${q.exp}')"><input type="radio" name="e1q${qi}"> ${o}</label>`;
+    });
+    h += `</div><div class="feedback" id="e1fb${qi}"></div></div>`;
+  });
+  h += renderBtn('','scoreEx1()','buildEx1()','e1sc');
+  document.getElementById('ex1').innerHTML = h;
+}
+function answerMC(ex, qi, oi, correct, exp) {
+  const opts = document.querySelectorAll(`#e${ex}q${qi} .mc-option`);
+  opts.forEach((o,i) => { o.classList.add('locked'); if(i===correct) o.classList.add('correct'); else if(i===oi) o.classList.add('wrong'); });
+  fb(`e${ex}fb${qi}`, oi===correct, oi===correct ? exp : `La respuesta correcta es <strong>${ex1Data[qi].opts[correct]}</strong>. ${exp}`);
+}
+function scoreEx1() {
+  let c=0;
+  ex1Data.forEach((_,qi) => { if(document.querySelector(`#e1q${qi}o${ex1Data[qi].ans}`)?.classList.contains('correct')) c++; });
+  showScore('e1sc',c,ex1Data.length);
+}
+
+// ── EX 2 ──
+function buildEx2() {
+  let h = '';
+  ex2Data.forEach((q,qi) => {
+    h += `<div style="margin-bottom:16px"><div class="fill-sentence"><strong>${qi+1}.</strong> ${q.pre} <input class="fill-blank" id="e2b${qi}" type="text" placeholder="participio..."> ${q.suf}</div><div class="feedback" id="e2fb${qi}"></div></div>`;
+  });
+  h += renderBtn('','checkEx2()','buildEx2()','e2sc');
+  document.getElementById('ex2').innerHTML = h;
+}
+function checkEx2() {
+  let c=0;
+  ex2Data.forEach((q,qi) => {
+    const v = document.getElementById(`e2b${qi}`).value.trim().toLowerCase();
+    const ok = v === q.ans;
+    const inp = document.getElementById(`e2b${qi}`);
+    inp.classList.toggle('correct',ok); inp.classList.toggle('wrong',!ok);
+    fb(`e2fb${qi}`, ok, ok ? q.exp : `Correcto: <strong>${q.ans}</strong>. ${q.exp}`);
+    if(ok) c++;
+  });
+  showScore('e2sc',c,ex2Data.length);
+}
+
+// ── EX 3 ──
+function buildEx3() {
+  let h = '';
+  ex3Data.forEach((q,qi) => {
+    let sent = q.q; let idx = 0;
+    sent = sent.replace(/___/g, () => `<input class="fill-blank" id="e3b${qi}_${idx++}" type="text" placeholder="conjugue..." style="min-width:100px">`);
+    h += `<div style="margin-bottom:16px"><div class="fill-sentence"><strong>${qi+1}.</strong> ${sent}</div><div class="feedback" id="e3fb${qi}"></div></div>`;
+  });
+  h += renderBtn('','checkEx3()','buildEx3()','e3sc');
+  document.getElementById('ex3').innerHTML = h;
+}
+function checkEx3() {
+  let c=0;
+  ex3Data.forEach((q,qi) => {
+    let ok=true;
+    q.ans.forEach((a,ai) => {
+      const inp=document.getElementById(`e3b${qi}_${ai}`);
+      if(!inp) return;
+      const v=inp.value.trim().toLowerCase().replace(/[''']/g,"'");
+      const match = v===a.toLowerCase();
+      inp.classList.toggle('correct',match); inp.classList.toggle('wrong',!match);
+      if(!match) ok=false;
+    });
+    fb(`e3fb${qi}`, ok, ok ? q.exp : `Correcto: <strong>${q.ans.join(' / ')}</strong>. ${q.exp}`);
+    if(ok) c++;
+  });
+  showScore('e3sc',c,ex3Data.length);
+}
+
+// ── EX 4 ──
+function buildEx4() {
+  const opts4 = ['qui','que','où','dont'];
+  let h = '';
+  ex4Data.forEach((q,qi) => {
+    h += `<div class="mc-question" id="e4q${qi}"><p><strong>${qi+1}.</strong> ${q.q.replace('___','<u>___</u>')}</p><div class="mc-options">`;
+    opts4.forEach((o,oi) => {
+      h += `<label class="mc-option" id="e4q${qi}o${oi}" onclick="answerRel(${qi},${oi},'${o}','${q.ans}','${q.exp}')"><input type="radio" name="e4q${qi}"> ${o.toUpperCase()}</label>`;
+    });
+    h += `</div><div class="feedback" id="e4fb${qi}"></div></div>`;
+  });
+  h += renderBtn('','scoreEx4()','buildEx4()','e4sc');
+  document.getElementById('ex4').innerHTML = h;
+}
+function answerRel(qi,oi,chosen,correct,exp) {
+  const opts4=['qui','que','où','dont'];
+  document.querySelectorAll(`#e4q${qi} .mc-option`).forEach((o,i) => {
+    o.classList.add('locked');
+    if(opts4[i]===correct) o.classList.add('correct');
+    else if(opts4[i]===chosen && chosen!==correct) o.classList.add('wrong');
+  });
+  fb(`e4fb${qi}`, chosen===correct, chosen===correct ? exp : `La respuesta es <strong>${correct.toUpperCase()}</strong>. ${exp}`);
+}
+function scoreEx4() {
+  const opts4=['qui','que','où','dont'];
+  let c=0;
+  ex4Data.forEach((q,qi) => { opts4.forEach((o,oi) => { if(o===q.ans && document.getElementById(`e4q${qi}o${oi}`)?.classList.contains('correct')) c++; }); });
+  showScore('e4sc',c,ex4Data.length);
+}
+
+// ── EX 5 ──
+function buildEx5() {
+  let h = '';
+  ex5Data.forEach((q,qi) => {
+    let sent=q.q; let idx=0;
+    sent = sent.replace(/___/g, () => `<input class="fill-blank" id="e5b${qi}_${idx++}" type="text" placeholder="IMP..." style="min-width:90px">`);
+    h += `<div style="margin-bottom:16px"><div class="fill-sentence"><strong>${qi+1}.</strong> ${sent}</div><div class="feedback" id="e5fb${qi}"></div></div>`;
+  });
+  h += renderBtn('','checkEx5()','buildEx5()','e5sc');
+  document.getElementById('ex5').innerHTML = h;
+}
+function checkEx5() {
+  let c=0;
+  ex5Data.forEach((q,qi) => {
+    let ok=true;
+    q.ans.forEach((a,ai) => {
+      const inp=document.getElementById(`e5b${qi}_${ai}`);
+      if(!inp) return;
+      const v=inp.value.trim().toLowerCase().replace(/[''']/g,"'");
+      const match=v===a.toLowerCase();
+      inp.classList.toggle('correct',match); inp.classList.toggle('wrong',!match);
+      if(!match) ok=false;
+    });
+    fb(`e5fb${qi}`, ok, ok ? '¡Correcto!' : `Correcto: <strong>${q.ans.join(' / ')}</strong>`);
+    if(ok) c++;
+  });
+  showScore('e5sc',c,ex5Data.length);
+}
+
+// ── INIT ──
+buildVocab(); buildEx1(); buildEx2(); buildEx3(); buildEx4(); buildEx5();
+</script>
+</body>
+</html>
